@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Emin Parin – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --text: #e8e8f0;
+    --muted: #7878a0;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-family: var(--mono);
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #profile {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--sans);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+
+  .hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    color: var(--accent2);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+
+  .hero-bio {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 580px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.65s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #fff; }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 8%;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SKILLS / RESUME ── */
+  #skills .resume-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .resume-info h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .resume-info p {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .skill-card h4 {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .skill-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+  .skill-bar-wrap { margin-top: 1rem; }
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .skill-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transform-origin: left;
+    animation: barGrow 1s ease forwards;
+  }
+
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .resume-section-title {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .resume-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .resume-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .resume-item-body h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+  .resume-item-body p { color: var(--muted); font-size: 0.88rem; font-family: var(--mono); }
+
+  /* ── WORK SAMPLES ── */
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: border-color 0.2s;
+    max-width: 800px;
+  }
+
+  .project-card:hover { border-color: var(--accent2); }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .project-number {
+    font-family: var(--mono);
+    font-size: 4rem;
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 700px;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-card .year {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .edu-card h4 { color: var(--muted); font-family: var(--mono); font-size: 0.9rem; margin-bottom: 1.5rem; font-weight: 400; }
+
+  .edu-highlights { list-style: none; }
+  .edu-highlights li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .edu-highlights li:last-child { border-bottom: none; }
+  .edu-highlights li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .transcript-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(0,229,255,0.04);
+    border: 1px dashed rgba(0,229,255,0.2);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; }
+  .footer-accent { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 5%; }
+    .nav-links { gap: 1rem; }
+    #profile { padding: 0 5%; }
+    section { padding: 80px 5%; }
+    .resume-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-number { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">EP.portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO / PROFILE ── -->
+<section id="profile">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-tag">// Computer Programming Student</p>
+    <h1 class="hero-name">Emin<br/><span>Parin</span></h1>
+    <p class="hero-title">C# · Python · Game Development</p>
+    <p class="hero-bio">
+      I am a Computer Programming student at George Brown College with a passion for 
+      building software and interactive experiences. I enjoy solving problems through code 
+      and am constantly developing my skills in application development, game design, and 
+      software engineering. My goal is to combine technical knowledge with creative thinking 
+      to build meaningful technology.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View My Work</a>
+      <a href="#education" class="btn btn-outline">Education</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS / RESUME ── -->
+<section id="skills">
+  <p class="section-label">// 02 — Resume</p>
+  <h2 class="section-title">Skills &amp; Experience</h2>
+
+  <div class="resume-header">
+    <div class="resume-info">
+      <h3>Emin Parin</h3>
+      <p>
+        Computer Programming Student<br/>
+        George Brown College, Toronto<br/>
+        emin.parin@georgebrown.ca
+      </p>
+    </div>
+    <div class="resume-info">
+      <h3>Objective</h3>
+      <p>
+        Motivated programming student seeking opportunities to apply 
+        C# and Python skills in software development, game development, 
+        or application support roles.
+      </p>
+    </div>
+  </div>
+
+  <div class="resume-section-title">Technical Skills</div>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h4>C#</h4>
+      <p>Object-oriented programming, console applications, and game scripting using C# and .NET.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>75%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h4>Python</h4>
+      <p>Scripting, automation, and problem-solving using Python fundamentals and standard libraries.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>70%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h4>Game Development</h4>
+      <p>Collaborative game design and development, including logic, mechanics, and iterative prototyping.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>65%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h4>Problem Solving</h4>
+      <p>Analytical thinking, debugging, and applying algorithms to real-world programming challenges.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="resume-section-title">Soft Skills</div>
+  <div class="resume-item">
+    <div class="resume-dot"></div>
+    <div class="resume-item-body">
+      <h4>Collaboration &amp; Teamwork</h4>
+      <p>Worked in collaborative environments on academic and personal projects, including co-designing a game with a team member.</p>
+    </div>
+  </div>
+  <div class="resume-item">
+    <div class="resume-dot"></div>
+    <div class="resume-item-body">
+      <h4>Continuous Learning</h4>
+      <p>Committed to growing technical skills through coursework, self-directed study, and hands-on projects.</p>
+    </div>
+  </div>
+  <div class="resume-item">
+    <div class="resume-dot"></div>
+    <div class="resume-item-body">
+      <h4>Creativity &amp; Innovation</h4>
+      <p>Applies creative problem-solving to software and game design challenges.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── WORK SAMPLES ── -->
+<section id="work">
+  <p class="section-label">// 03 — Work Samples</p>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="project-card">
+    <div>
+      <p class="project-tag">Game Development · Personal Project</p>
+      <h3>Asilium</h3>
+      <p>
+        Asilium is a collaborative game project designed and developed together with a 
+        co-developer. The project involved designing game mechanics, building the core 
+        gameplay loop, and iterating on features over time. This project demonstrates 
+        skills in game logic, C# scripting, collaborative development, and creative 
+        problem-solving — translating a shared vision into a functional interactive experience.
+      </p>
+      <div class="project-tags">
+        <span class="tag">C#</span>
+        <span class="tag">Game Design</span>
+        <span class="tag">Collaborative Development</span>
+        <span class="tag">Game Mechanics</span>
+      </div>
+    </div>
+    <div class="project-number">01</div>
+  </div>
+
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <p class="section-label">// 04 — Education &amp; Acknowledgements</p>
+  <h2 class="section-title">Education</h2>
+
+  <div class="edu-card">
+    <p class="year">2024 – Present</p>
+    <h3>George Brown College</h3>
+    <h4>Computer Programming · Toronto, Ontario</h4>
+    <ul class="edu-highlights">
+      <li>Currently enrolled in the Computer Programming diploma program</li>
+      <li>Coursework includes C#, Python, software development, and computer systems</li>
+      <li>Developed hands-on projects including game development and application programming</li>
+      <li>Focused on building a strong foundation in object-oriented programming and problem solving</li>
+    </ul>
+    <div class="transcript-note" style="margin-top:1.5rem;">
+      📄 Enrollment & Course Record — George Brown College, Winter 2026
+    </div>
+    <div style="margin-top:1.5rem; border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+      <img src="transcript.png" style="width:100%; height:auto; display:block;" alt="George Brown College D2L Enrollment - Emin Parin Winter 2026" />
+    </div>
+  </div>
+
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <span class="footer-accent">Emin Parin</span> — Computer Programming Student</p>
+  <p>George Brown College · Toronto, ON</p>
+</footer>
+
+</body>
+</html>
